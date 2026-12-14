@@ -92,6 +92,21 @@
   display: block;
 }
 
+.multiselectGroup {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.multiselectHeading {
+  color: #999;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.75rem 1rem 0.25rem;
+  text-transform: uppercase;
+}
+
 .multiselectCheckbox {
   cursor: pointer;
   display: flex;
