@@ -42,7 +42,7 @@ export function filterProjects(router: NextRouter, packages: RegistryPackages) {
         pkg.slug.toLowerCase().indexOf(search[0].toLowerCase()) === -1 &&
         pkgVersion.name.toLowerCase().indexOf(search[0].toLowerCase()) === -1 &&
         pkgVersion.description.toLowerCase().indexOf(search[0].toLowerCase()) === -1 &&
-        pkgVersion.tags.indexOf(search[0].toLowerCase()) === -1
+        !pkgVersion.tags.some(tag => tag.toLowerCase().includes(search[0].toLowerCase()))
       )
         continue;
       packagesFiltered.push(pkg);
