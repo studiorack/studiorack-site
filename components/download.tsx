@@ -38,11 +38,11 @@ function formatSortIndex(format: string) {
 
 // Sorts a file's own contained formats into the same priority order used for row order,
 // so e.g. "elf, clap, lv2, so, vst3" in the source data renders as "VST3, CLAP, LV2, VST, Standalone".
-function sortedContains(contains: string[]) {
+function sortedContains(contains: string[] = []) {
   return [...contains].sort((a, b) => formatSortIndex(a) - formatSortIndex(b));
 }
 
-function formatLabels(contains: string[]) {
+function formatLabels(contains?: string[]) {
   return sortedContains(contains).map(format => FORMAT_LABELS[format] || format.toUpperCase());
 }
 
@@ -73,7 +73,11 @@ const Downloads = ({ downloads }: DownloadsProps) => (
             })
             .map((file: PackageFile) => (
               <div className={styles.downloadFile} key={`${file.url}-${file.architectures.join(',')}`}>
-                <div className={styles.downloadFormat}>{formatLabels(file.contains).join(', ')}</div>
+                {/* Most app files don't list what they contain, so show the file type instead. */}
+                <div className={styles.downloadFormat}>
+                  {formatLabels(file.contains).join(', ') ||
+                    fileTypes.find(fileType => fileType.value === file.type)?.name}
+                </div>
                 <div className={styles.downloadMeta}>
                   <div className={styles.downloadArch}>
                     {file.architectures.map((arch: string) => (
