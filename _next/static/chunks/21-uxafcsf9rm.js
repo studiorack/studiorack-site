@@ -1,5 +1,5 @@
-__turbopack_load_page_chunks__("/presets", [
-  "static/chunks/16mm3rs5z-s5k.js",
+__turbopack_load_page_chunks__("/projects", [
+  "static/chunks/1j_c9lxaupw6x.js",
   "static/chunks/2v03t9vjphxt7.js",
   "static/chunks/0-g9x18yug4q6.css",
   "static/chunks/turbopack-2h67gnl3rumod.js"
