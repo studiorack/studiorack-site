@@ -6,7 +6,6 @@ import {
   licenses,
   pluginCategoryInstruments,
   PluginCategoryOption,
-  PluginType,
   pluginTypes,
   presetTypes,
   ProjectFormatOption,
@@ -15,8 +14,8 @@ import {
   RegistryType,
   systemTypes,
 } from '@open-audio-stack/core';
-import { pluginCategoryEffects } from '@open-audio-stack/core';
 import { getParam } from '../lib/plugin';
+import { CategoryGroup, pluginCategoryGroups } from '../lib/category';
 import { detectSystemType } from '../lib/system';
 
 type FiltersProps = {
@@ -39,12 +38,14 @@ const Filters = ({ section }: FiltersProps) => {
 
   const type = getParam(router, 'type');
   const search = getParam(router, 'search');
-  let categories: PluginCategoryOption[] | ProjectFormatOption[] =
-    type && type[0] === PluginType.Effect ? pluginCategoryEffects : pluginCategoryInstruments;
+  let categories: PluginCategoryOption[] | ProjectFormatOption[] = pluginCategoryInstruments;
+  let groups: CategoryGroup[] | undefined;
   let types;
   // TODO move this logic to parent
   if (section === RegistryType.Plugins) {
     types = pluginTypes;
+    groups = pluginCategoryGroups(type as string[], getParam(router, 'category') as string[]);
+    categories = groups.flatMap(group => group.items);
   } else if (section === RegistryType.Presets) {
     types = presetTypes;
   } else {
@@ -98,6 +99,7 @@ const Filters = ({ section }: FiltersProps) => {
       <MultiSelect
         label="Category"
         items={categories}
+        groups={groups}
         isOpen={openFilter === 'category'}
         onToggle={() => toggleFilter('category')}
         onClose={closeFilter}

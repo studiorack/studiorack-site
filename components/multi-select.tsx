@@ -24,12 +24,13 @@ type MultiSelectProps = {
     | LicenseOption[]
     | ArchitectureOption[]
     | SystemTypeOption[];
+  groups?: { heading: string; items: PluginCategoryOption[] }[];
   isOpen: boolean;
   onToggle: () => void;
   onClose: () => void;
 };
 
-const MultiSelect = ({ label, items, isOpen, onToggle, onClose }: MultiSelectProps) => {
+const MultiSelect = ({ label, items, groups, isOpen, onToggle, onClose }: MultiSelectProps) => {
   const router = useRouter();
   const slug: string = toSlug(label);
   const containerRef = useRef<HTMLFormElement>(null);
@@ -67,6 +68,20 @@ const MultiSelect = ({ label, items, isOpen, onToggle, onClose }: MultiSelectPro
 
   const selectedCount = items.filter(item => isChecked(item.value)).length;
 
+  const renderOption = (item: MultiSelectProps['items'][number]) => (
+    <label className={styles.multiselectCheckbox} key={toSlug(item.value)} title={item.name}>
+      <input
+        className={styles.multiselectInput}
+        type="checkbox"
+        id={toSlug(item.value)}
+        name={toSlug(item.value)}
+        onChange={updateUrl}
+        checked={isChecked(item.value)}
+      />
+      <span className={styles.multiselectLabel}>{item.name}</span>
+    </label>
+  );
+
   return (
     <form className={styles.multiselect} id={slug} ref={containerRef}>
       <select className={`${styles.multiselectTitle} ${styles['icon-' + slug]}`} onMouseDown={handleToggle}>
@@ -76,19 +91,14 @@ const MultiSelect = ({ label, items, isOpen, onToggle, onClose }: MultiSelectPro
         </option>
       </select>
       <div className={`${styles.multiselectCheckboxes} ${isOpen ? styles.multiselectCheckboxesOpen : ''}`}>
-        {items.map(item => (
-          <label className={styles.multiselectCheckbox} key={toSlug(item.value)} title={item.name}>
-            <input
-              className={styles.multiselectInput}
-              type="checkbox"
-              id={toSlug(item.value)}
-              name={toSlug(item.value)}
-              onChange={updateUrl}
-              checked={isChecked(item.value)}
-            />
-            <span className={styles.multiselectLabel}>{item.name}</span>
-          </label>
-        ))}
+        {groups
+          ? groups.map(group => (
+              <fieldset className={styles.multiselectGroup} key={group.heading}>
+                <legend className={styles.multiselectHeading}>{group.heading}</legend>
+                {group.items.map(renderOption)}
+              </fieldset>
+            ))
+          : items.map(renderOption)}
       </div>
     </form>
   );
