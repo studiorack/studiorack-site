@@ -3,6 +3,7 @@ import styles from '../styles/components/filters.module.css';
 import MultiSelect from './multi-select';
 import { ChangeEvent, useEffect, useState } from 'react';
 import {
+  appTypes,
   licenses,
   pluginCategoryInstruments,
   PluginCategoryOption,
@@ -46,6 +47,8 @@ const Filters = ({ section }: FiltersProps) => {
     types = pluginTypes;
     groups = pluginCategoryGroups(type as string[], getParam(router, 'category') as string[]);
     categories = groups.flatMap(group => group.items);
+  } else if (section === RegistryType.Apps) {
+    types = appTypes;
   } else if (section === RegistryType.Presets) {
     types = presetTypes;
   } else {
@@ -96,14 +99,16 @@ const Filters = ({ section }: FiltersProps) => {
         onToggle={() => toggleFilter('type')}
         onClose={closeFilter}
       ></MultiSelect>
-      <MultiSelect
-        label="Category"
-        items={categories}
-        groups={groups}
-        isOpen={openFilter === 'category'}
-        onToggle={() => toggleFilter('category')}
-        onClose={closeFilter}
-      ></MultiSelect>
+      {section !== RegistryType.Apps && (
+        <MultiSelect
+          label="Category"
+          items={categories}
+          groups={groups}
+          isOpen={openFilter === 'category'}
+          onToggle={() => toggleFilter('category')}
+          onClose={closeFilter}
+        ></MultiSelect>
+      )}
       <MultiSelect
         label="License"
         items={licenses}

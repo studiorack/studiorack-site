@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { includesValue, toSlug } from '../lib/utils';
 import styles from '../styles/components/multi-select.module.css';
 import {
+  AppTypeOption,
   ArchitectureOption,
   LicenseOption,
   PluginCategoryOption,
@@ -23,7 +24,8 @@ type MultiSelectProps = {
     | PluginCategoryOption[]
     | LicenseOption[]
     | ArchitectureOption[]
-    | SystemTypeOption[];
+    | SystemTypeOption[]
+    | AppTypeOption[];
   groups?: { heading: string; items: PluginCategoryOption[] }[];
   isOpen: boolean;
   onToggle: () => void;

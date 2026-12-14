@@ -20,6 +20,14 @@ const Navigation = () => (
       </li>
       <li>
         <a
+          href={`${getBasePath()}/${RegistryType.Apps}`}
+          className={`${styles.navItem} ${isSelected(`/${RegistryType.Apps}`)}`}
+        >
+          Apps
+        </a>
+      </li>
+      <li>
+        <a
           href={`${getBasePath()}/${RegistryType.Presets}`}
           className={`${styles.navItem} ${isSelected(`/${RegistryType.Presets}`)}`}
         >

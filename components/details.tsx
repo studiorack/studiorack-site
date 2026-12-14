@@ -105,7 +105,7 @@ const Details = ({ downloads, pkg, pkgVersion, type }: DetailsProps) => (
     <div className={styles.options}>
       <div className={styles.row}>
         <Downloads downloads={downloads} />
-        <Code pkg={pkg} pkgVersion={pkgVersion} />
+        <Code pkg={pkg} pkgVersion={pkgVersion} type={type} />
       </div>
     </div>
   </article>
