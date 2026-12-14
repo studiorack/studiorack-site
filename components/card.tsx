@@ -39,10 +39,11 @@ const Card = ({ section, item, index, view = 'grid' }: CardProps) => (
       </div>
       {item.versions[item.version].image ? (
         <img
+          // React 18 sets attributes in prop order: loading must come before src, or the image loads eagerly.
           className={styles.cardImage}
+          loading="lazy"
           src={item.versions[item.version].image}
           alt={item.versions[item.version].name}
-          loading="lazy"
         />
       ) : (
         ''

@@ -12,6 +12,8 @@
   cursor: pointer;
   height: 100%;
   max-height: 200px;
+  /* Reserve the full height so lazy images stay off screen before they load. */
+  min-height: 200px;
   overflow: hidden;
   padding: 1.5rem 1.5rem 0 1.5rem;
   transition: background-color 0.25s ease-out;
