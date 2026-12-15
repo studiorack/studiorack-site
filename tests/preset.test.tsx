@@ -3,6 +3,7 @@ import { NextRouter } from 'next/router';
 import { PackageInterface, RegistryPackages, RegistryType } from '@open-audio-stack/core';
 import { expect, test, vi } from 'vitest';
 import Related from '../components/related';
+import { projectPlugins } from '../lib/project';
 import { filterPresets, pluginFilterOptions, pluginFilterValue, presetsForPlugin } from '../lib/preset';
 
 vi.mock('next/router', () => ({ useRouter: () => ({ basePath: '' }) }));
@@ -43,4 +44,13 @@ test('shows a counted section of related packages, or nothing', () => {
   expect(render(<Related {...props} items={[]} />).container.innerHTML).toEqual('');
   const { container } = render(<Related {...props} items={[preset('a/pad', 'Pad', 'x/y')]} />);
   expect(container.querySelector('h3')?.textContent).toEqual('Compatible plugins (1)');
+});
+
+test('lists the plugins a project uses', () => {
+  const project = {
+    versions: { '1.0.0': { plugins: { 'a/b': '1.0.0' } } },
+    version: '1.0.0',
+  } as unknown as PackageInterface;
+  expect(Object.keys(projectPlugins(project.versions['1.0.0']))).toEqual(['a/b']);
+  expect(projectPlugins({} as never)).toEqual({});
 });

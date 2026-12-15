@@ -24,7 +24,7 @@ type FiltersProps = {
   plugins?: { value: string; name: string }[];
 };
 
-const FILTER_KEYS = ['type', 'category', 'system', 'license', 'plugin', 'search'];
+const FILTER_KEYS = ['type', 'category', 'daw', 'system', 'license', 'plugin', 'search'];
 
 const Filters = ({ section, plugins }: FiltersProps) => {
   const router = useRouter();
@@ -102,7 +102,7 @@ const Filters = ({ section, plugins }: FiltersProps) => {
       ></MultiSelect>
       {section !== RegistryType.Apps && (
         <MultiSelect
-          label="Category"
+          label={section === RegistryType.Projects ? 'DAW' : 'Category'}
           items={categories}
           groups={groups}
           isOpen={openFilter === 'category'}

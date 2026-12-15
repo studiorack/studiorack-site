@@ -73,6 +73,13 @@
     right 1rem center;
 }
 
+.icon-daw {
+  background-image: url(../../public/images/icon-daw.svg), url(../../public/images/icon-arrow-down.svg);
+  background-position:
+    left 1rem center,
+    right 1rem center;
+}
+
 .icon-plugin {
   background-image: url(../../public/images/icon-plugin.svg), url(../../public/images/icon-arrow-down.svg);
   background-position:

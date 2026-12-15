@@ -65,7 +65,7 @@ class PluginPage extends Component<
           pkgVersion={this.state.pkgVersion}
           type={RegistryType.Plugins}
         />
-        <Related title="Presets for this plugin" items={this.props.presets} type={RegistryType.Presets} />
+        <Related title="Compatible presets" items={this.props.presets} type={RegistryType.Presets} />
       </Layout>
     );
   }
