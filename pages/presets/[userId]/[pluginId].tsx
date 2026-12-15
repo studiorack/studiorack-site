@@ -5,6 +5,8 @@ import { GetStaticPaths } from 'next';
 import { withRouter, Router } from 'next/router.js';
 import { pageTitle } from '../../../lib/utils';
 import Details from '../../../components/details';
+import Related from '../../../components/related';
+import { compatiblePlugins } from '../../../lib/compatible-plugins';
 import { getManager } from '../../../lib/manager';
 import {
   Package,
@@ -26,6 +28,7 @@ type PluginProps = {
   downloads: PackageFileMap;
   pkg: PackageInterface;
   pkgVersion: PackageVersion;
+  plugins: PackageInterface[];
   router: Router;
 };
 
@@ -63,6 +66,7 @@ class PluginPage extends Component<
           pkgVersion={this.state.pkgVersion}
           type={RegistryType.Presets}
         />
+        <Related title="Compatible plugins" items={this.props.plugins} type={RegistryType.Plugins} />
       </Layout>
     );
   }
@@ -98,9 +102,11 @@ type Params = {
 export async function getStaticProps({ params }: Params) {
   const manager = await getManager(RegistryType.Presets);
   const pkg: Package | undefined = manager.getPackage(`${params.userId}/${params.pluginId}`);
+  const json = pkg?.toJSON();
   return {
     props: {
-      pkg: pkg?.toJSON(),
+      pkg: json,
+      plugins: json ? await compatiblePlugins(json) : [],
     },
   };
 }

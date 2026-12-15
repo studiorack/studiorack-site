@@ -15,6 +15,10 @@
   min-width: 18rem;
 }
 
+.multiselect[id='plugin'] {
+  min-width: 13rem;
+}
+
 .multiselectTitle {
   -moz-appearance: none;
   -webkit-appearance: none;
@@ -64,6 +68,13 @@
 .icon-platform,
 .icon-system {
   background-image: url(../../public/images/icon-platform.svg), url(../../public/images/icon-arrow-down.svg);
+  background-position:
+    left 1rem center,
+    right 1rem center;
+}
+
+.icon-plugin {
+  background-image: url(../../public/images/icon-plugin.svg), url(../../public/images/icon-arrow-down.svg);
   background-position:
     left 1rem center,
     right 1rem center;

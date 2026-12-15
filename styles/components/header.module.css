@@ -21,3 +21,20 @@
     font-size: 1.4rem;
   }
 }
+
+.headerCompact {
+  font-size: 20px;
+}
+
+.headerCompact .headerCount {
+  font-size: 0.9rem;
+}
+
+@media (min-width: 48rem) {
+  .headerCompact {
+    font-size: 24px;
+  }
+  .headerCompact .headerCount {
+    font-size: 1.1rem;
+  }
+}

@@ -6,10 +6,37 @@ import {
   PackageVersion,
   pluginCategoryInstruments,
   PluginCategoryOption,
+  PresetInterface,
+  PresetPlugins,
   RegistryPackages,
   SystemType,
 } from '@open-audio-stack/core';
 import { getParam } from './plugin';
+import { toSlug } from './utils';
+
+export type PluginNames = { [slug: string]: string };
+
+// The plugins a preset needs, as { slug: version }.
+export function presetPlugins(pkgVersion: PackageVersion): PresetPlugins {
+  return (pkgVersion as PresetInterface).plugins || {};
+}
+
+export function presetsForPlugin(packages: RegistryPackages, pluginSlug: string): PackageInterface[] {
+  return Object.values(packages).filter(pkg => pluginSlug in presetPlugins(pkg.versions[pkg.version]));
+}
+
+// A form of the plugin slug which survives the filter's toSlug(), which would otherwise drop the slash.
+export function pluginFilterValue(pluginSlug: string) {
+  return toSlug(pluginSlug.replace('/', '-'));
+}
+
+// Options for the Plugin filter: every plugin which at least one preset needs.
+export function pluginFilterOptions(packages: PackageInterface[], names: PluginNames) {
+  const slugs = new Set(packages.flatMap(pkg => Object.keys(presetPlugins(pkg.versions[pkg.version]))));
+  return [...slugs]
+    .map(slug => ({ value: pluginFilterValue(slug), name: names[slug] || slug }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
 
 export function filterPresets(router: NextRouter, packages: RegistryPackages) {
   const type = getParam(router, 'type');
@@ -27,6 +54,7 @@ export function filterPresets(router: NextRouter, packages: RegistryPackages) {
   const license = getParam(router, 'license');
   const system = getParam(router, 'system');
   const search = getParam(router, 'search');
+  const plugin = getParam(router, 'plugin') as string[] | undefined;
   const packagesFiltered: PackageInterface[] = [];
   for (const slug in packages) {
     const pkg: PackageInterface = packages[slug];
@@ -36,6 +64,8 @@ export function filterPresets(router: NextRouter, packages: RegistryPackages) {
       if (type && !type.includes(pkgVersion.type)) continue;
       if (category && categoryTags.filter(categoryTag => tagsLower.includes(categoryTag)).length === 0) continue;
       if (license && !license.includes(pkgVersion.license)) continue;
+      if (plugin && !Object.keys(presetPlugins(pkgVersion)).some(slug => plugin.includes(pluginFilterValue(slug))))
+        continue;
       if (system && packageCompatibleFiles(pkgVersion, [Architecture.X64], system as SystemType[]).length === 0)
         continue;
       if (

@@ -102,10 +102,12 @@ const Details = ({ downloads, pkg, pkgVersion, type }: DetailsProps) => (
       </div>
     </div>
     <div id="sfzPlayer"></div>
-    <div className={styles.options}>
-      <div className={styles.row}>
-        <Downloads downloads={downloads} />
-        <Code pkg={pkg} pkgVersion={pkgVersion} type={type} />
+    <div className={styles.optionsBand}>
+      <div className={styles.options}>
+        <div className={styles.row}>
+          <Downloads downloads={downloads} />
+          <Code pkg={pkg} pkgVersion={pkgVersion} type={type} />
+        </div>
       </div>
     </div>
   </article>

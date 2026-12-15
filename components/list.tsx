@@ -8,6 +8,7 @@ import Crumb from './crumb';
 import Tabs from './tabs';
 import { getParam } from '../lib/plugin';
 import { DEFAULT_SORT, sortOptions, sortPackages } from '../lib/utils';
+import { pluginFilterOptions, PluginNames } from '../lib/preset';
 import {
   PackageInterface,
   PluginFormatOption,
@@ -19,12 +20,15 @@ import {
 type ListProps = {
   filters?: boolean;
   items: PackageInterface[];
+  // Names of the plugins the presets need and the full set of presets to build the Plugin filter from.
+  pluginNames?: PluginNames;
+  allPresets?: PackageInterface[];
   type: RegistryType;
   tabs?: PluginFormatOption[] | PresetFormatOption[] | ProjectFormatOption[];
   title: string;
 };
 
-const List = ({ filters = true, items, type, tabs, title }: ListProps) => {
+const List = ({ filters = true, items, pluginNames, allPresets, type, tabs, title }: ListProps) => {
   const router = useRouter();
   const sort = getParam(router, 'sort');
   const view = getParam(router, 'view');
@@ -100,7 +104,11 @@ const List = ({ filters = true, items, type, tabs, title }: ListProps) => {
           </div>
         </div>
       </Header>
-      {filters ? <Filters section={type} /> : ''}
+      {filters ? (
+        <Filters section={type} plugins={allPresets && pluginFilterOptions(allPresets, pluginNames || {})} />
+      ) : (
+        ''
+      )}
       {tabs ? <Tabs items={tabs} /> : ''}
       <div className={isListView ? styles.listRows : styles.listGrid}>
         {sortedItems.map((item: PackageInterface, index: number) => (

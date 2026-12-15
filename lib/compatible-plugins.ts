@@ -1,0 +1,18 @@
+import { PackageInterface, RegistryType } from '@open-audio-stack/core';
+import { getManager } from './manager';
+import { PluginNames, presetPlugins } from './preset';
+
+// The registry's plugins which a preset lists, for use in getStaticProps.
+export async function compatiblePlugins(preset: PackageInterface): Promise<PackageInterface[]> {
+  const manager = await getManager(RegistryType.Plugins);
+  return Object.keys(presetPlugins(preset.versions[preset.version])).flatMap(slug => {
+    const plugin = manager.getPackage(slug);
+    return plugin ? [plugin.toJSON()] : [];
+  });
+}
+
+// Display names of every plugin these presets list, for the Plugin filter.
+export async function getPluginNames(presets: PackageInterface[]): Promise<PluginNames> {
+  const plugins = (await Promise.all(presets.map(compatiblePlugins))).flat();
+  return Object.fromEntries(plugins.map(plugin => [plugin.slug, plugin.versions[plugin.version].name]));
+}
