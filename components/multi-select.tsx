@@ -25,7 +25,8 @@ type MultiSelectProps = {
     | LicenseOption[]
     | ArchitectureOption[]
     | SystemTypeOption[]
-    | AppTypeOption[];
+    | AppTypeOption[]
+    | { value: string; name: string }[];
   groups?: { heading: string; items: PluginCategoryOption[] }[];
   isOpen: boolean;
   onToggle: () => void;

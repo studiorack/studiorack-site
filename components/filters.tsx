@@ -21,11 +21,12 @@ import { detectSystemType } from '../lib/system';
 
 type FiltersProps = {
   section: RegistryType;
+  plugins?: { value: string; name: string }[];
 };
 
-const FILTER_KEYS = ['type', 'category', 'system', 'license', 'search'];
+const FILTER_KEYS = ['type', 'category', 'daw', 'system', 'license', 'plugin', 'search'];
 
-const Filters = ({ section }: FiltersProps) => {
+const Filters = ({ section, plugins }: FiltersProps) => {
   const router = useRouter();
   const [openFilter, setOpenFilter] = useState<string | null>(null);
 
@@ -101,11 +102,20 @@ const Filters = ({ section }: FiltersProps) => {
       ></MultiSelect>
       {section !== RegistryType.Apps && (
         <MultiSelect
-          label="Category"
+          label={section === RegistryType.Projects ? 'DAW' : 'Category'}
           items={categories}
           groups={groups}
           isOpen={openFilter === 'category'}
           onToggle={() => toggleFilter('category')}
+          onClose={closeFilter}
+        ></MultiSelect>
+      )}
+      {plugins && (
+        <MultiSelect
+          label="Plugin"
+          items={plugins}
+          isOpen={openFilter === 'plugin'}
+          onToggle={() => toggleFilter('plugin')}
           onClose={closeFilter}
         ></MultiSelect>
       )}

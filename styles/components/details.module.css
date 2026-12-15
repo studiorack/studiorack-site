@@ -63,6 +63,10 @@
   margin-right: 0.25rem;
 }
 
+.optionsBand {
+  background-color: #111;
+}
+
 .options {
   margin: 0 auto;
   max-width: 1024px;
