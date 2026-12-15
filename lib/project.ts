@@ -8,6 +8,7 @@ import {
   SystemType,
 } from '@open-audio-stack/core';
 import { getParam } from './plugin';
+import { ProjectInterface, ProjectPlugins } from '@open-audio-stack/core';
 
 export function fileContains(pkgVersion: PackageVersion, categories: string[]) {
   return (
@@ -23,7 +24,7 @@ export function fileContains(pkgVersion: PackageVersion, categories: string[]) {
 
 export function filterProjects(router: NextRouter, packages: RegistryPackages) {
   const type = getParam(router, 'type');
-  const category = getParam(router, 'category');
+  const daw = getParam(router, 'daw');
   const license = getParam(router, 'license');
   const system = getParam(router, 'system');
   const search = getParam(router, 'search');
@@ -33,7 +34,7 @@ export function filterProjects(router: NextRouter, packages: RegistryPackages) {
     const pkgVersion: PackageVersion | undefined = pkg.versions[pkg.version];
     if (pkgVersion) {
       if (type && !type.includes(pkgVersion.type)) continue;
-      if (category && !fileContains(pkgVersion, category)) continue;
+      if (daw && !fileContains(pkgVersion, daw)) continue;
       if (license && !license.includes(pkgVersion.license)) continue;
       if (system && packageCompatibleFiles(pkgVersion, [Architecture.X64], system as SystemType[]).length === 0)
         continue;
@@ -51,4 +52,9 @@ export function filterProjects(router: NextRouter, packages: RegistryPackages) {
   return packagesFiltered.sort((a: PackageInterface, b: PackageInterface) => {
     return a.versions[a.version].name.localeCompare(b.versions[b.version].name);
   });
+}
+
+// The plugins a project lists, as { slug: version }.
+export function projectPlugins(pkgVersion: PackageVersion): ProjectPlugins {
+  return (pkgVersion as ProjectInterface).plugins || {};
 }
