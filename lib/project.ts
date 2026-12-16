@@ -24,7 +24,7 @@ export function fileContains(pkgVersion: PackageVersion, categories: string[]) {
 
 export function filterProjects(router: NextRouter, packages: RegistryPackages) {
   const type = getParam(router, 'type');
-  const daw = getParam(router, 'daw');
+  const format = getParam(router, 'format');
   const license = getParam(router, 'license');
   const system = getParam(router, 'system');
   const search = getParam(router, 'search');
@@ -34,7 +34,7 @@ export function filterProjects(router: NextRouter, packages: RegistryPackages) {
     const pkgVersion: PackageVersion | undefined = pkg.versions[pkg.version];
     if (pkgVersion) {
       if (type && !type.includes(pkgVersion.type)) continue;
-      if (daw && !fileContains(pkgVersion, daw)) continue;
+      if (format && !fileContains(pkgVersion, format)) continue;
       if (license && !license.includes(pkgVersion.license)) continue;
       if (system && packageCompatibleFiles(pkgVersion, [Architecture.X64], system as SystemType[]).length === 0)
         continue;
@@ -52,6 +52,15 @@ export function filterProjects(router: NextRouter, packages: RegistryPackages) {
   return packagesFiltered.sort((a: PackageInterface, b: PackageInterface) => {
     return a.versions[a.version].name.localeCompare(b.versions[b.version].name);
   });
+}
+
+export function projectsForPlugin(packages: RegistryPackages, pluginSlug: string): PackageInterface[] {
+  return Object.values(packages).filter(pkg => pluginSlug in projectPlugins(pkg.versions[pkg.version]));
+}
+
+// The presets a project lists, as { slug: version }. Optional in the registry.
+export function projectPresets(pkgVersion: PackageVersion): ProjectPlugins {
+  return (pkgVersion as ProjectInterface & { presets?: ProjectPlugins }).presets || {};
 }
 
 // The plugins a project lists, as { slug: version }.

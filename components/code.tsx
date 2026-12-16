@@ -7,30 +7,27 @@ type CodeProps = {
   type: RegistryType;
 };
 
-const Code = ({ pkg, pkgVersion, type }: CodeProps) => (
-  <div className={`${styles.code}`}>
-    <p>
-      Install via{' '}
-      <a href="https://www.npmjs.com/package/@studiorack/cli" target="_blank">
-        StudioRack CLI
-      </a>
-    </p>
-    {type === RegistryType.Apps ? (
-      <pre className={styles.codeLine}>studiorack apps install {pkg.slug}</pre>
-    ) : pkgVersion.tags.includes('sfz') ? (
-      <span>
-        <pre className={styles.codeLine}>studiorack plugin install sfztools/sfizz</pre>
-        <pre className={styles.codeLine}>studiorack plugin install {pkg.slug}</pre>
-      </span>
-    ) : pkgVersion.tags.includes('sf2') ? (
-      <span>
-        <pre className={styles.codeLine}>studiorack plugin install birch-san/juicysfplugin</pre>
-        <pre className={styles.codeLine}>studiorack plugin install {pkg.slug}</pre>
-      </span>
-    ) : (
-      <pre className={styles.codeLine}>studiorack plugin install {pkg.slug}</pre>
-    )}
-  </div>
-);
+const Code = ({ pkg, pkgVersion, type }: CodeProps) => {
+  // Presets and projects may need an instrument plugin installed first.
+  const helper = pkgVersion.tags.includes('sfz')
+    ? 'sfztools/sfizz'
+    : pkgVersion.tags.includes('sf2')
+      ? 'birch-san/juicysfplugin'
+      : undefined;
+  return (
+    <div className={`${styles.code}`}>
+      <p>
+        Install via{' '}
+        <a href="https://www.npmjs.com/package/@studiorack/cli" target="_blank">
+          StudioRack CLI
+        </a>
+      </p>
+      {helper && <pre className={styles.codeLine}>studiorack plugins install {helper}</pre>}
+      <pre className={styles.codeLine}>
+        studiorack {type} install {pkg.slug}
+      </pre>
+    </div>
+  );
+};
 
 export default Code;

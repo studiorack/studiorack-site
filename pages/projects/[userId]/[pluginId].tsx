@@ -6,7 +6,7 @@ import { withRouter, Router } from 'next/router.js';
 import { pageTitle } from '../../../lib/utils';
 import Details from '../../../components/details';
 import Related from '../../../components/related';
-import { projectPluginPackages } from '../../../lib/compatible-plugins';
+import { projectPluginPackages, projectPresetPackages } from '../../../lib/compatible-plugins';
 import { getManager } from '../../../lib/manager';
 import {
   Package,
@@ -29,6 +29,7 @@ type PluginProps = {
   pkg: PackageInterface;
   pkgVersion: PackageVersion;
   plugins: PackageInterface[];
+  presets: PackageInterface[];
   router: Router;
 };
 
@@ -67,6 +68,7 @@ class PluginPage extends Component<
           type={RegistryType.Projects}
         />
         <Related title="Plugins used" items={this.props.plugins} type={RegistryType.Plugins} />
+        <Related title="Presets used" items={this.props.presets} type={RegistryType.Presets} />
       </Layout>
     );
   }
@@ -106,6 +108,7 @@ export async function getStaticProps({ params }: Params) {
     props: {
       pkg: pkg?.toJSON(),
       plugins: pkg ? await projectPluginPackages(pkg.toJSON()) : [],
+      presets: pkg ? await projectPresetPackages(pkg.toJSON()) : [],
     },
   };
 }

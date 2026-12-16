@@ -3,7 +3,7 @@ import { NextRouter } from 'next/router';
 import { PackageInterface, RegistryPackages, RegistryType } from '@open-audio-stack/core';
 import { expect, test, vi } from 'vitest';
 import Related from '../components/related';
-import { projectPlugins } from '../lib/project';
+import { projectPlugins, projectPresets, projectsForPlugin } from '../lib/project';
 import { filterPresets, pluginFilterOptions, pluginFilterValue, presetsForPlugin } from '../lib/preset';
 
 vi.mock('next/router', () => ({ useRouter: () => ({ basePath: '' }) }));
@@ -53,4 +53,13 @@ test('lists the plugins a project uses', () => {
   } as unknown as PackageInterface;
   expect(Object.keys(projectPlugins(project.versions['1.0.0']))).toEqual(['a/b']);
   expect(projectPlugins({} as never)).toEqual({});
+});
+
+test('lists projects using a plugin, and the presets a project uses', () => {
+  const project = (plugins: object, presets?: object) =>
+    ({ slug: 'p/q', version: '1.0.0', versions: { '1.0.0': { plugins, presets } } }) as unknown as PackageInterface;
+  expect(projectsForPlugin({ 'p/q': project({ 'a/b': '1.0.0' }) }, 'a/b')).toHaveLength(1);
+  expect(projectsForPlugin({ 'p/q': project({}) }, 'a/b')).toHaveLength(0);
+  expect(Object.keys(projectPresets(project({}, { 'c/d': '1.0.0' }).versions['1.0.0']))).toEqual(['c/d']);
+  expect(projectPresets(project({}).versions['1.0.0'])).toEqual({});
 });
