@@ -1,48 +1,48 @@
 self.__BUILD_MANIFEST = {
   "/": [
-    "static/chunks/0apvd5hzjtthu.js"
+    "static/chunks/0mubfwbd74_xw.js"
   ],
   "/_error": [
     "static/chunks/1p0ky0nbrlgnd.js"
   ],
   "/apps": [
-    "static/chunks/3dxpgj0ze4sjd.js"
+    "static/chunks/1pq9jpcyk5vr1.js"
   ],
   "/apps/[userId]/[pluginId]": [
-    "static/chunks/3r03v9v0pi7a4.js"
+    "static/chunks/3cc5_4_nrb66v.js"
   ],
   "/docs": [
-    "static/chunks/2pnuo-z2_58sa.js"
+    "static/chunks/17z9t48nrv93f.js"
   ],
   "/docs/[slug]": [
-    "static/chunks/3po_qx94ew1ww.js"
+    "static/chunks/2khhxx3_l9rfr.js"
   ],
   "/plugins": [
-    "static/chunks/2sijrwd2a72g1.js"
+    "static/chunks/2e2mq3rewrdbc.js"
   ],
   "/plugins/[userId]": [
-    "static/chunks/2-8vvkmkb6-g6.js"
+    "static/chunks/2e6qjftm3mskl.js"
   ],
   "/plugins/[userId]/[pluginId]": [
-    "static/chunks/37e6dktpodqx1.js"
+    "static/chunks/2u8cyqd_ymo7o.js"
   ],
   "/presets": [
-    "static/chunks/1k2qn_02msmze.js"
+    "static/chunks/1o5bxdj5h6p0d.js"
   ],
   "/presets/[userId]": [
-    "static/chunks/20q_wh8y6etlj.js"
+    "static/chunks/0yuraipivql82.js"
   ],
   "/presets/[userId]/[pluginId]": [
-    "static/chunks/3jyez9euvos0o.js"
+    "static/chunks/1mwk4yj8q18y8.js"
   ],
   "/projects": [
-    "static/chunks/0ga3ewktaqagb.js"
+    "static/chunks/43zs_zdvcx3gt.js"
   ],
   "/projects/[userId]": [
-    "static/chunks/44kg32afidpoj.js"
+    "static/chunks/0kirtwopaluqr.js"
   ],
   "/projects/[userId]/[pluginId]": [
-    "static/chunks/1a20tb6njrk31.js"
+    "static/chunks/2g52o2z-u30qf.js"
   ],
   "__rewrites": {
     "afterFiles": [],
@@ -67,4 +67,4 @@ self.__BUILD_MANIFEST = {
     "/projects/[userId]",
     "/projects/[userId]/[pluginId]"
   ]
-};self.__TURBOPACK_PAGE_BOOTSTRAP = {"/":{"otherChunks":["static/chunks/2rebj07hhe--a.js","static/chunks/2v03t9vjphxt7.js","static/chunks/2ttlriwq4gg5v.css"],"runtimeModuleIds":[10783,19675]},"/projects":{"otherChunks":["static/chunks/3s0l1-6j022nm.js","static/chunks/2v03t9vjphxt7.js","static/chunks/2ttlriwq4gg5v.css","static/chunks/2uqpnhx-u19df.css"],"runtimeModuleIds":[10783,95423]},"/projects/[userId]/[pluginId]":{"otherChunks":["static/chunks/3je0l6brwpsz_.js","static/chunks/2v03t9vjphxt7.js","static/chunks/2ttlriwq4gg5v.css","static/chunks/2uqpnhx-u19df.css"],"runtimeModuleIds":[10783,13356]},"/projects/[userId]":{"otherChunks":["static/chunks/3vfwl-yjsfre2.js","static/chunks/2v03t9vjphxt7.js","static/chunks/2ttlriwq4gg5v.css","static/chunks/2uqpnhx-u19df.css"],"runtimeModuleIds":[10783,8930]},"/presets":{"otherChunks":["static/chunks/29w0h9i12ixmw.js","static/chunks/2v03t9vjphxt7.js","static/chunks/2ttlriwq4gg5v.css","static/chunks/2uqpnhx-u19df.css"],"runtimeModuleIds":[10783,86418]},"/presets/[userId]/[pluginId]":{"otherChunks":["static/chunks/2anra3zwrflg1.js","static/chunks/2v03t9vjphxt7.js","static/chunks/2ttlriwq4gg5v.css","static/chunks/2uqpnhx-u19df.css"],"runtimeModuleIds":[10783,41463]},"/presets/[userId]":{"otherChunks":["static/chunks/2293_pcjhuomb.js","static/chunks/2v03t9vjphxt7.js","static/chunks/2ttlriwq4gg5v.css","static/chunks/2uqpnhx-u19df.css"],"runtimeModuleIds":[10783,1980]},"/plugins":{"otherChunks":["static/chunks/3pexs56d19yea.js","static/chunks/2v03t9vjphxt7.js","static/chunks/2ttlriwq4gg5v.css","static/chunks/2uqpnhx-u19df.css"],"runtimeModuleIds":[10783,66054]},"/plugins/[userId]/[pluginId]":{"otherChunks":["static/chunks/1j7_3f2dq-h-n.js","static/chunks/2v03t9vjphxt7.js","static/chunks/2ttlriwq4gg5v.css","static/chunks/2uqpnhx-u19df.css"],"runtimeModuleIds":[10783,85852]},"/plugins/[userId]":{"otherChunks":["static/chunks/2hw2z0o2xm4e7.js","static/chunks/2v03t9vjphxt7.js","static/chunks/2ttlriwq4gg5v.css","static/chunks/2uqpnhx-u19df.css"],"runtimeModuleIds":[10783,71983]},"/docs/[slug]":{"otherChunks":["static/chunks/0pjoeooveg98h.js","static/chunks/2v03t9vjphxt7.js","static/chunks/2ttlriwq4gg5v.css"],"runtimeModuleIds":[10783,44036]},"/docs":{"otherChunks":["static/chunks/1gqgc-8y4ic4m.js","static/chunks/2v03t9vjphxt7.js","static/chunks/2ttlriwq4gg5v.css"],"runtimeModuleIds":[10783,55096]},"/apps":{"otherChunks":["static/chunks/0hu-pu3j-8aji.js","static/chunks/2v03t9vjphxt7.js","static/chunks/2ttlriwq4gg5v.css","static/chunks/2uqpnhx-u19df.css"],"runtimeModuleIds":[10783,16987]},"/apps/[userId]/[pluginId]":{"otherChunks":["static/chunks/13i14dc5xy7i8.js","static/chunks/2v03t9vjphxt7.js","static/chunks/2ttlriwq4gg5v.css"],"runtimeModuleIds":[10783,74987]},"/_app":{"otherChunks":["static/chunks/2j10ljx-5jeoo.js","static/chunks/2v03t9vjphxt7.js","static/chunks/3wdot9k-je4bs.js","static/chunks/34m-rb6jz1_lt.js","static/chunks/2qlk562iwxmjl.css","static/chunks/2ttlriwq4gg5v.css"],"runtimeModuleIds":[10783,68146]},"/_error":{"otherChunks":["static/chunks/1vf6_00s44ll2.js","static/chunks/2v03t9vjphxt7.js"],"runtimeModuleIds":[10783,80184]}};self.__TURBOPACK_CHUNK_LOADING_GLOBAL = "TURBOPACK";self.__BUILD_MANIFEST_CB && self.__BUILD_MANIFEST_CB()
+};self.__TURBOPACK_PAGE_BOOTSTRAP = {"/":{"otherChunks":["static/chunks/2rebj07hhe--a.js","static/chunks/2v03t9vjphxt7.js","static/chunks/0xvzawkmh8ifx.css"],"runtimeModuleIds":[10783,19675]},"/projects":{"otherChunks":["static/chunks/34lo6r7u-tvs8.js","static/chunks/2v03t9vjphxt7.js","static/chunks/0xvzawkmh8ifx.css","static/chunks/2uqpnhx-u19df.css"],"runtimeModuleIds":[10783,95423]},"/projects/[userId]/[pluginId]":{"otherChunks":["static/chunks/0-p2qm1nm41_y.js","static/chunks/2v03t9vjphxt7.js","static/chunks/0xvzawkmh8ifx.css","static/chunks/2uqpnhx-u19df.css"],"runtimeModuleIds":[10783,13356]},"/projects/[userId]":{"otherChunks":["static/chunks/2shmwkivptl7q.js","static/chunks/2v03t9vjphxt7.js","static/chunks/0xvzawkmh8ifx.css","static/chunks/2uqpnhx-u19df.css"],"runtimeModuleIds":[10783,8930]},"/presets":{"otherChunks":["static/chunks/3mjx-uh70benb.js","static/chunks/2v03t9vjphxt7.js","static/chunks/0xvzawkmh8ifx.css","static/chunks/2uqpnhx-u19df.css"],"runtimeModuleIds":[10783,86418]},"/presets/[userId]/[pluginId]":{"otherChunks":["static/chunks/0itr8018egirl.js","static/chunks/2v03t9vjphxt7.js","static/chunks/0xvzawkmh8ifx.css","static/chunks/2uqpnhx-u19df.css"],"runtimeModuleIds":[10783,41463]},"/presets/[userId]":{"otherChunks":["static/chunks/18ep_3qrob7i8.js","static/chunks/2v03t9vjphxt7.js","static/chunks/0xvzawkmh8ifx.css","static/chunks/2uqpnhx-u19df.css"],"runtimeModuleIds":[10783,1980]},"/plugins":{"otherChunks":["static/chunks/11v3q-ifn58od.js","static/chunks/2v03t9vjphxt7.js","static/chunks/0xvzawkmh8ifx.css","static/chunks/2uqpnhx-u19df.css"],"runtimeModuleIds":[10783,66054]},"/plugins/[userId]/[pluginId]":{"otherChunks":["static/chunks/13a7sjlveq5jx.js","static/chunks/2v03t9vjphxt7.js","static/chunks/0xvzawkmh8ifx.css","static/chunks/2uqpnhx-u19df.css"],"runtimeModuleIds":[10783,85852]},"/plugins/[userId]":{"otherChunks":["static/chunks/0nsonq4hm6pja.js","static/chunks/2v03t9vjphxt7.js","static/chunks/0xvzawkmh8ifx.css","static/chunks/2uqpnhx-u19df.css"],"runtimeModuleIds":[10783,71983]},"/docs/[slug]":{"otherChunks":["static/chunks/0pjoeooveg98h.js","static/chunks/2v03t9vjphxt7.js","static/chunks/0xvzawkmh8ifx.css"],"runtimeModuleIds":[10783,44036]},"/docs":{"otherChunks":["static/chunks/1gqgc-8y4ic4m.js","static/chunks/2v03t9vjphxt7.js","static/chunks/0xvzawkmh8ifx.css"],"runtimeModuleIds":[10783,55096]},"/apps":{"otherChunks":["static/chunks/1t-pzv0d2gqws.js","static/chunks/2v03t9vjphxt7.js","static/chunks/0xvzawkmh8ifx.css","static/chunks/2uqpnhx-u19df.css"],"runtimeModuleIds":[10783,16987]},"/apps/[userId]/[pluginId]":{"otherChunks":["static/chunks/2oam4aco0zv3g.js","static/chunks/2v03t9vjphxt7.js","static/chunks/0xvzawkmh8ifx.css"],"runtimeModuleIds":[10783,74987]},"/_app":{"otherChunks":["static/chunks/2j10ljx-5jeoo.js","static/chunks/2v03t9vjphxt7.js","static/chunks/3wdot9k-je4bs.js","static/chunks/34m-rb6jz1_lt.js","static/chunks/2qlk562iwxmjl.css","static/chunks/0xvzawkmh8ifx.css"],"runtimeModuleIds":[10783,68146]},"/_error":{"otherChunks":["static/chunks/1vf6_00s44ll2.js","static/chunks/2v03t9vjphxt7.js"],"runtimeModuleIds":[10783,80184]}};self.__TURBOPACK_CHUNK_LOADING_GLOBAL = "TURBOPACK";self.__BUILD_MANIFEST_CB && self.__BUILD_MANIFEST_CB()
