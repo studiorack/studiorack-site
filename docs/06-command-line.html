@@ -1,192 +1,127 @@
 <!DOCTYPE html><html lang="en"><head><meta charSet="utf-8" data-next-head=""/><meta name="viewport" content="width=device-width" data-next-head=""/><meta name="description" content="Automate your plugin publishing workflow, easy plugin installation and management" data-next-head=""/><meta name="og:image" content="/studiorack-site/images/creators-mobile.jpg" data-next-head=""/><meta name="og:title" content="StudioRack" data-next-head=""/><meta name="twitter:card" content="summary_large_image" data-next-head=""/><link rel="apple-touch-icon" sizes="180x180" href="/studiorack-site/icons/apple-touch-icon.png" data-next-head=""/><link rel="icon" type="image/png" sizes="32x32" href="/studiorack-site/icons/favicon-32x32.png" data-next-head=""/><link rel="icon" type="image/png" sizes="16x16" href="/studiorack-site/icons/favicon-16x16.png" data-next-head=""/><link rel="manifest" href="/studiorack-site/icons/site.webmanifest" data-next-head=""/><title data-next-head="">StudioRack | Docs | Command line</title><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&amp;display=swap" rel="stylesheet"/><link rel="preload" href="/studiorack-site/_next/static/chunks/2qlk562iwxmjl.css" as="style"/><link rel="stylesheet" href="/studiorack-site/_next/static/chunks/2qlk562iwxmjl.css" data-n-g=""/><link rel="preload" href="/studiorack-site/_next/static/chunks/0xvzawkmh8ifx.css" as="style"/><link rel="stylesheet" href="/studiorack-site/_next/static/chunks/0xvzawkmh8ifx.css" data-n-g=""/><noscript data-n-css=""></noscript><script>(globalThis["TURBOPACK"] || (globalThis["TURBOPACK"] = [])).push({"otherChunks":["static/chunks/2j10ljx-5jeoo.js","static/chunks/2v03t9vjphxt7.js","static/chunks/3wdot9k-je4bs.js","static/chunks/34m-rb6jz1_lt.js","static/chunks/2qlk562iwxmjl.css","static/chunks/0xvzawkmh8ifx.css"],"runtimeModuleIds":[10783,68146]});
-(globalThis["TURBOPACK"] || (globalThis["TURBOPACK"] = [])).push({"otherChunks":["static/chunks/0pjoeooveg98h.js","static/chunks/2v03t9vjphxt7.js","static/chunks/0xvzawkmh8ifx.css"],"runtimeModuleIds":[10783,44036]});</script><script src="/studiorack-site/_next/static/chunks/2j10ljx-5jeoo.js" defer=""></script><script src="/studiorack-site/_next/static/chunks/2v03t9vjphxt7.js" defer=""></script><script src="/studiorack-site/_next/static/chunks/3wdot9k-je4bs.js" defer=""></script><script src="/studiorack-site/_next/static/chunks/34m-rb6jz1_lt.js" defer=""></script><script src="/studiorack-site/_next/static/chunks/turbopack-2h67gnl3rumod.js" defer=""></script><script src="/studiorack-site/_next/static/chunks/0pjoeooveg98h.js" defer=""></script><script src="/studiorack-site/_next/static/latest/_buildManifest.js" defer=""></script><script src="/studiorack-site/_next/static/latest/_ssgManifest.js" defer=""></script><script src="/studiorack-site/_next/static/latest/_clientMiddlewareManifest.js" defer=""></script></head><body><div id="__next"><div><header class="_3AFYHG_layoutHeader"><a href="/studiorack-site/" class="_3AFYHG_layoutLink"><img src="/studiorack-site/images/studio-rack-logo.svg" alt="StudioRack" loading="lazy"/><span class="_3AFYHG_layoutLogo">Studio<span class="_3AFYHG_layoutLogoBold">Rack</span></span></a><div><input class="_4ECenG_navMenuBtn" type="checkbox" id="menu-btn"/><label class="_4ECenG_navMenuIcn" for="menu-btn"><span class="_4ECenG_navMenuNavIcn"></span></label><ul class="_4ECenG_navMenu"><li><a href="/studiorack-site/plugins" class="_4ECenG_navItem ">Plugins</a></li><li><a href="/studiorack-site/apps" class="_4ECenG_navItem ">Apps</a></li><li><a href="/studiorack-site/presets" class="_4ECenG_navItem ">Presets</a></li><li><a href="/studiorack-site/projects" class="_4ECenG_navItem ">Projects</a></li><li><a href="/studiorack-site/docs" class="_4ECenG_navItem active">Docs</a></li><li><a href="https://discord.gg/9D94f98PxP" class="_4ECenG_navButton button" target="_blank">Community<img class="_4ECenG_navButtonIcon" src="/studiorack-site/images/icon-external-link.svg" alt="External link" loading="lazy"/></a></li></ul></div></header><main><div class="YGdN4q_subnav"><div class="YGdN4q_subnavSidebar"><h4>Documentation</h4><ul><li><a href="/studiorack-site/docs/02-create-a-project-config" class="">Create a project config</a></li><li><a href="/studiorack-site/docs/03-add-remove-plugins" class="">Add &amp; remove plugins</a></li><li><a href="/studiorack-site/docs/04-launch-project-config" class="">Launch project config</a></li><li><a href="/studiorack-site/docs/05-develop-new-plugins" class="">Develop new plugins</a></li></ul><h4>API Reference</h4><ul><li><a href="/studiorack-site/docs/06-command-line" class="active">Command line</a></li></ul></div><div class="YGdN4q_subnavContent"><h1>Command line</h1><div class="r5OAFa_markdown"><p>The StudioRack CLI allows you to create, install, and publish plugins.</p>
+(globalThis["TURBOPACK"] || (globalThis["TURBOPACK"] = [])).push({"otherChunks":["static/chunks/0pjoeooveg98h.js","static/chunks/2v03t9vjphxt7.js","static/chunks/0xvzawkmh8ifx.css"],"runtimeModuleIds":[10783,44036]});</script><script src="/studiorack-site/_next/static/chunks/2j10ljx-5jeoo.js" defer=""></script><script src="/studiorack-site/_next/static/chunks/2v03t9vjphxt7.js" defer=""></script><script src="/studiorack-site/_next/static/chunks/3wdot9k-je4bs.js" defer=""></script><script src="/studiorack-site/_next/static/chunks/34m-rb6jz1_lt.js" defer=""></script><script src="/studiorack-site/_next/static/chunks/turbopack-2h67gnl3rumod.js" defer=""></script><script src="/studiorack-site/_next/static/chunks/0pjoeooveg98h.js" defer=""></script><script src="/studiorack-site/_next/static/latest/_buildManifest.js" defer=""></script><script src="/studiorack-site/_next/static/latest/_ssgManifest.js" defer=""></script><script src="/studiorack-site/_next/static/latest/_clientMiddlewareManifest.js" defer=""></script></head><body><div id="__next"><div><header class="_3AFYHG_layoutHeader"><a href="/studiorack-site/" class="_3AFYHG_layoutLink"><img src="/studiorack-site/images/studio-rack-logo.svg" alt="StudioRack" loading="lazy"/><span class="_3AFYHG_layoutLogo">Studio<span class="_3AFYHG_layoutLogoBold">Rack</span></span></a><div><input class="_4ECenG_navMenuBtn" type="checkbox" id="menu-btn"/><label class="_4ECenG_navMenuIcn" for="menu-btn"><span class="_4ECenG_navMenuNavIcn"></span></label><ul class="_4ECenG_navMenu"><li><a href="/studiorack-site/plugins" class="_4ECenG_navItem ">Plugins</a></li><li><a href="/studiorack-site/apps" class="_4ECenG_navItem ">Apps</a></li><li><a href="/studiorack-site/presets" class="_4ECenG_navItem ">Presets</a></li><li><a href="/studiorack-site/projects" class="_4ECenG_navItem ">Projects</a></li><li><a href="/studiorack-site/docs" class="_4ECenG_navItem active">Docs</a></li><li><a href="https://discord.gg/9D94f98PxP" class="_4ECenG_navButton button" target="_blank">Community<img class="_4ECenG_navButtonIcon" src="/studiorack-site/images/icon-external-link.svg" alt="External link" loading="lazy"/></a></li></ul></div></header><main><div class="YGdN4q_subnav"><div class="YGdN4q_subnavSidebar"><h4>Documentation</h4><ul><li><a href="/studiorack-site/docs/02-create-a-project-config" class="">Install packages</a></li><li><a href="/studiorack-site/docs/03-add-remove-plugins" class="">Search &amp; remove packages</a></li><li><a href="/studiorack-site/docs/04-launch-project-config" class="">Open projects</a></li><li><a href="/studiorack-site/docs/05-develop-new-plugins" class="">Develop new plugins</a></li></ul><h4>API Reference</h4><ul><li><a href="/studiorack-site/docs/06-command-line" class="active">Command line</a></li></ul></div><div class="YGdN4q_subnavContent"><h1>Command line</h1><div class="r5OAFa_markdown"><p>The StudioRack CLI allows you to search, install, and manage apps, plugins, presets and projects.</p>
+<p>Commands are grouped by registry type, so every command below can be used with <code>apps</code>, <code>plugins</code>, <code>presets</code> or <code>projects</code>:</p>
+<pre><code>studiorack &#x3C;type> &#x3C;command>
+</code></pre>
+<p>Every command accepts <code>-l, --log</code> to enable logging, and most accept <code>-j, --json</code> to output results as json.</p>
 <p>Configuration commands:</p>
 <ul>
 <li><a href="#config-get">Config get</a></li>
 <li><a href="#config-set">Config set</a></li>
 </ul>
-<p>Plugin commands:</p>
+<p>Package commands:</p>
 <ul>
-<li><a href="#plugin-create">Plugin create</a></li>
-<li><a href="#plugin-get">Plugin get</a></li>
-<li><a href="#plugin-getlocal">Plugin getLocal</a></li>
-<li><a href="#plugin-install">Plugin install</a></li>
-<li><a href="#plugin-list">Plugin list</a></li>
-<li><a href="#plugin-listlocal">Plugin listLocal</a></li>
-<li><a href="#plugin-search">Plugin search</a></li>
-<li><a href="#plugin-uninstall">Plugin uninstall</a></li>
-</ul>
-<p>Project commands:</p>
-<ul>
-<li><a href="#project-create">Project create</a></li>
-<li><a href="#project-getlocal">Project getLocal</a></li>
-<li><a href="#project-install">Project install</a></li>
-<li><a href="#project-listlocal">Project listLocal</a></li>
-<li><a href="#project-open">Project open</a></li>
-<li><a href="#project-uninstall">Project uninstall</a></li>
+<li><a href="#create">Create</a></li>
+<li><a href="#filter">Filter</a></li>
+<li><a href="#get">Get</a></li>
+<li><a href="#install">Install</a></li>
+<li><a href="#list">List</a></li>
+<li><a href="#open">Open</a></li>
+<li><a href="#reset">Reset</a></li>
+<li><a href="#scan">Scan</a></li>
+<li><a href="#search">Search</a></li>
+<li><a href="#sync">Sync</a></li>
+<li><a href="#uninstall">Uninstall</a></li>
 </ul>
 <p>Other commands:</p>
 <ul>
-<li><a href="#validate">Validate</a></li>
 <li><a href="#help">Help</a></li>
 </ul>
 <span id="config-get"></span><h2>Config get</h2>
 <p><code>studiorack config get &#x3C;key></code> Get a config setting by key. List of keys available:</p>
-<pre><code>extAudio: string;
-extFile: string;
-extImage: string;
-extZip: string;
-ignoredFolders: string[];
-pluginFile: string;
-pluginFolder: string;
-pluginRegistry: string;
-pluginRelease: string;
-pluginTemplate: string;
-pluginTypes: PluginTypes;
-projectFile: string;
-projectFolder: string;
-projectRegistry: string;
-projectTypes: ProjectTypes;
-validatorUrl: string;
+<pre><code>appDir: string;
+appsDir: string;
+architecture: Architecture;
+system: SystemType;
+pluginsDir: string;
+presetsDir: string;
+projectsDir: string;
+templatesDir: string;
+registries: ConfigRegistry[];
+version: string;
+</code></pre>
+<p>For example:</p>
+<pre><code>studiorack config get pluginsDir
 </code></pre>
 <span id="config-set"></span><h2>Config set</h2>
-<p><code>studiorack config set set &#x3C;key> &#x3C;val></code> Get a config setting by key. List of keys and values available:</p>
-<pre><code>extAudio: string;
-extFile: string;
-extImage: string;
-extZip: string;
-ignoredFolders: string[];
-pluginFile: string;
-pluginFolder: string;
-pluginRegistry: string;
-pluginRelease: string;
-pluginTemplate: string;
-pluginTypes: PluginTypes;
-projectFile: string;
-projectFolder: string;
-projectRegistry: string;
-projectTypes: ProjectTypes;
-validatorUrl: string;
+<p><code>studiorack config set &#x3C;key> &#x3C;val></code> Set a config setting by key and value. Uses the same keys as above:</p>
+<pre><code>studiorack config set pluginsDir /path/to/plugins
 </code></pre>
-<span id="plugin-create"></span><h2>Plugin create</h2>
-<p><code>studiorack plugin create &#x3C;path> --type &#x3C;type></code> creates a new plugin using the starter template with one of the types:</p>
-<pre><code>clap
-dpf
-dplug
-iplug
-juce
-sf2
-sfz
-steinberg
+<p><code>architecture</code> and <code>system</code> override the values detected for your machine, which is useful if your music software runs under emulation.</p>
+<span id="create"></span><h2>Create</h2>
+<p><code>studiorack &#x3C;type> create</code> creates a new package locally by asking a series of questions:</p>
+<pre><code>studiorack plugins create
 </code></pre>
-<p>Follow the instructions in generated README.md to install and build your plugin.</p>
-<span id="plugin-get"></span><h2>Plugin get</h2>
-<p><code>studiorack plugin get &#x3C;input></code> Get registry plugin metadata by id:</p>
-<pre><code>$ studiorack plugin get studiorack/studiorack-template-steinberg/adelay
-┌────────────────────────────────────┬────────────────────┬─────────────┬────────────┬─────────┬───────────┐
-│ Id                                 │ Name               │ Description │ Date       │ Version │ Tags      │
-├────────────────────────────────────┼────────────────────┼─────────────┼────────────┼─────────┼───────────┤
-│ studiorack/template-steinberg/adelay │ ADelayTest Factory │ Test Class  │ 2020-12-25 │ 1.1.0   │ Fx, Delay │
-└────────────────────────────────────┴────────────────────┴─────────────┴────────────┴─────────┴───────────┘
+<span id="filter"></span><h2>Filter</h2>
+<p><code>studiorack &#x3C;type> filter &#x3C;field> &#x3C;value></code> lists packages where a field matches a value:</p>
+<pre><code>studiorack plugins filter tags Reverb
+studiorack plugins filter license gpl-3.0
 </code></pre>
-<span id="plugin-getlocal"></span><h2>Plugin getLocal</h2>
-<p><code>studiorack plugin getLocal &#x3C;input></code> Get local plugin details by id:</p>
-<pre><code>$ studiorack plugin getLocal studiorack/studiorack-template-steinberg/adelay
-┌────────────────────────────────────┬────────────────────┬─────────────┬────────────┬─────────┬───────────┐
-│ Id                                 │ Name               │ Description │ Date       │ Version │ Tags      │
-├────────────────────────────────────┼────────────────────┼─────────────┼────────────┼─────────┼───────────┤
-│ studiorack/template-steinberg/adelay │ ADelayTest Factory │ Test Class  │ 2020-12-25 │ 1.1.0   │ Fx, Delay │
-└────────────────────────────────────┴────────────────────┴─────────────┴────────────┴─────────┴───────────┘
+<span id="get"></span><h2>Get</h2>
+<p><code>studiorack &#x3C;type> get &#x3C;input></code> gets package metadata from the registry by id, or by <code>id@version</code>:</p>
+<pre><code>$ studiorack plugins get zl-audio/zlcompressor
+┌───────────────────────┬───────────────┬─────────┬───────────┬────────────┬──────────┬──────────────────────┐
+│ Id                    │ Name          │ Version │ Installed │ Date       │ License  │ Tags                 │
+├───────────────────────┼───────────────┼─────────┼───────────┼────────────┼──────────┼──────────────────────┤
+│ zl-audio/zlcompressor │ ZL Compressor │ 0.6.1   │ -         │ 2026-09-28 │ agpl-3.0 │ Compressor, Expander │
+└───────────────────────┴───────────────┴─────────┴───────────┴────────────┴──────────┴──────────────────────┘
 </code></pre>
-<span id="plugin-install"></span><h2>Plugin install</h2>
-<p><code>studiorack plugin install &#x3C;input></code> Install a plugin manually by id:</p>
-<pre><code>studiorack plugin install studiorack/mda
+<span id="install"></span><h2>Install</h2>
+<p><code>studiorack &#x3C;type> install &#x3C;input></code> installs a package by id, or by <code>id@version</code>:</p>
+<pre><code>studiorack plugins install surge-synthesizer/surge
+studiorack plugins install surge-synthesizer/surge@1.3.4
+studiorack apps install free-audio/clapinfo
+studiorack presets install jh/floating-rhodes
+studiorack projects install kmt/banwer
 </code></pre>
-<span id="plugin-list"></span><h2>Plugin list</h2>
-<p><code>studiorack plugin list</code> List registry plugins:</p>
-<pre><code>$ studiorack plugin list
-┌────────────────────────────────┬────────────────────┬────────────────┬────────────┬─────────┬───────────┐
-│ Id                             │ Name               │ Description    │ Date       │ Version │ Tags      │
-├────────────────────────────────┼────────────────────┼────────────────┼────────────┼─────────┼───────────┤
-│ ryukau/vstplugins/seven-delay  │ SevenDelay         │ A stereo delay │ 2020-12-11 │ 0.1.14  │ Fx, Delay │
-├────────────────────────────────┼────────────────────┼────────────────┼────────────┼─────────┼───────────┤
-│ steinberg/adelay               │ ADelayTest Factory │ Test Class     │ 2020-12-25 │ 1.1.0   │ Fx, Delay │
-├────────────────────────────────┼────────────────────┼────────────────┼────────────┼─────────┼───────────┤
-│ steinberg/channelcontext       │ ContextController  │ Component      │ 2020-12-25 │ 1.0.0   │ Spatial,  │
-└────────────────────────────────┴────────────────────┴────────────────┴────────────┴─────────┴───────────┘
+<span id="list"></span><h2>List</h2>
+<p><code>studiorack &#x3C;type> list</code> lists registry packages which are compatible with your machine:</p>
+<pre><code>studiorack plugins list
 </code></pre>
-<span id="plugin-listlocal"></span><h2>Plugin listLocal</h2>
-<p><code>studiorack plugin listLocal</code> Get local plugin details by id:</p>
-<pre><code>$ studiorack plugin listLocal
-┌────────────────────────────────────┬────────────────────┬─────────────┬────────────┬─────────┬───────────┐
-│ Id                                 │ Name               │ Description │ Date       │ Version │ Tags      │
-├────────────────────────────────────┼────────────────────┼─────────────┼────────────┼─────────┼───────────┤
-│ studiorack/plugin-steinberg/adelay │ ADelayTest Factory │ Test Class  │ 2020-12-25 │ 1.1.0   │ Fx, Delay │
-└────────────────────────────────────┴────────────────────┴─────────────┴────────────┴─────────┴───────────┘
+<p>Options:</p>
+<pre><code>-i, --installed      Only list installed packages
+-c, --incompatible   List incompatible packages
 </code></pre>
-<span id="plugin-search"></span><h2>Plugin search</h2>
-<p><code>studiorack search &#x3C;query></code> Search plugin registry by query. For example:</p>
-<pre><code>studiorack plugin search "delay"
+<span id="open"></span><h2>Open</h2>
+<p><code>studiorack &#x3C;type> open &#x3C;input> [options...]</code> opens a package. Extra options are passed to the package. For example:</p>
+<pre><code>studiorack projects open kmt/banwer
+studiorack apps open steinberg/validator -- --help
 </code></pre>
-<span id="plugin-uninstall"></span><h2>Plugin uninstall</h2>
-<p><code>studiorack plugin &#x3C;input></code> Uninstall a plugin manually by id:</p>
-<pre><code>studiorack plugin uninstall studiorack/studiorack-template-steinberg/adelay
+<span id="reset"></span><h2>Reset</h2>
+<p><code>studiorack &#x3C;type> reset</code> resets the synced package cache:</p>
+<pre><code>studiorack plugins reset
 </code></pre>
-<span id="project-create"></span><h2>Project create</h2>
-<p><code>studiorack project create &#x3C;path></code> creates a new project using the starter template.</p>
-<span id="project-getlocal"></span><h2>Project getLocal</h2>
-<p><code>studiorack project getLocal &#x3C;input></code> Get local project details by id:</p>
-<pre><code>$ studiorack project getLocal demos/94th-project/94th
-┌─────────────────────────┬──────┬──────────────────────────┬────────────┬─────────┬─────────┐
-│ Id                      │ Name │ Description              │ Date       │ Version │ Tags    │
-├─────────────────────────┼──────┼──────────────────────────┼────────────┼─────────┼─────────┤
-│ demos/94th-project/94th │ 94th │ Created using StudioRack │ 2021-01-29 │ 1.0.0   │ Ableton │
-└─────────────────────────┴──────┴──────────────────────────┴────────────┴─────────┴─────────┘
+<span id="scan"></span><h2>Scan</h2>
+<p><code>studiorack &#x3C;type> scan</code> scans the packages installed on your machine into the cache:</p>
+<pre><code>studiorack plugins scan
 </code></pre>
-<span id="project-install"></span><h2>Project install</h2>
-<p><code>studiorack project install &#x3C;id> [input]</code> Install a project by id:</p>
-<pre><code>studiorack project install demos/94th-project/94th
+<span id="search"></span><h2>Search</h2>
+<p><code>studiorack &#x3C;type> search &#x3C;query></code> searches the registry by query. For example:</p>
+<pre><code>studiorack plugins search delay
 </code></pre>
-<span id="project-listlocal"></span><h2>Project listLocal</h2>
-<p><code>studiorack project listLocal</code> Get local plugin details by id:</p>
-<pre><code>$ studiorack project listLocal
-┌─────────────────────────────────┬──────────────────┬──────────────────────────┬────────────┬─────────┬──────────┐
-│ Id                              │ Name             │ Description              │ Date       │ Version │ Tags     │
-├─────────────────────────────────┼──────────────────┼──────────────────────────┼────────────┼─────────┼──────────┤
-│ /cubase-example                 │ Cubase Example   │ Created using StudioRack │ 2021-01-27 │ 1.0.0   │ Cubase   │
-├─────────────────────────────────┼──────────────────┼──────────────────────────┼────────────┼─────────┼──────────┤
-│ demos/94th-project/94th         │ 94th             │ Created using StudioRack │ 2021-01-29 │ 1.0.0   │ Ableton  │
-├─────────────────────────────────┼──────────────────┼──────────────────────────┼────────────┼─────────┼──────────┤
-│ demos/alfredo-project/alfredo   │ Alfredo          │ Created using StudioRack │ 2020-10-24 │ 1.0.0   │ Ableton  │
-└─────────────────────────────────┴──────────────────┴──────────────────────────┴────────────┴─────────┴──────────┘
+<span id="sync"></span><h2>Sync</h2>
+<p><code>studiorack &#x3C;type> sync</code> syncs the latest registry packages into the cache:</p>
+<pre><code>studiorack plugins sync
 </code></pre>
-<span id="project-open"></span><h2>Project open</h2>
-<p><code>studiorack project open &#x3C;id></code> open the current music project. For example:</p>
-<pre><code>studiorack project open demos/94th-project/94th
-</code></pre>
-<span id="project-uninstall"></span><h2>Project uninstall</h2>
-<p><code>studiorack project uninstall &#x3C;id> [input]</code> Uninstall a project's plugins by id:</p>
-<pre><code>studiorack plugin uninstall studiorack/studiorack-template-steinberg/adelay
-</code></pre>
-<span id="validate"></span><h2>Validate</h2>
-<p><code>studiorack validate [path]</code> Validate plugin(s) using the Steinberg VST3 SDK validator. For example:</p>
-<pre><code>studiorack validate "./myplugin/build/VST3/Release/myplugin.vst3"
-studiorack validate "./myplugin/build/VST3/Release/**/*.{vst,vst3}"
+<span id="uninstall"></span><h2>Uninstall</h2>
+<p><code>studiorack &#x3C;type> uninstall &#x3C;input></code> uninstalls a package by id, or by <code>id@version</code>:</p>
+<pre><code>studiorack plugins uninstall surge-synthesizer/surge
 </code></pre>
 <span id="help"></span><h2>Help</h2>
 <p><code>studiorack --help</code> lists the available CLI commands:</p>
-<pre><code>Usage:
-  studiorack [options] [command]
+<pre><code>Usage: studiorack [options] [command]
 
 Options:
-  -V, --version              output the version number
-  -h, --help                 display help for command
+  -V, --version   output the version number
+  -h, --help      display help for command
 
 Commands:
-  config                     View/update configuration
-  plugin                     View/add/remove individual plugins
-  project                    View/update projects
-  validate [options] [path]  Validate a plugin using the Steinberg VST3 SDK validator
-  help [command]             display help for command
+  config          View/update configuration
+  apps
+  plugins
+  presets
+  projects
+  help [command]  display help for command
 </code></pre>
-</div></div></div></main></div></div><script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"allDocs":[{"slug":"02-create-a-project-config","content":"","title":"Create a project config"},{"slug":"03-add-remove-plugins","content":"","title":"Add \u0026 remove plugins"},{"slug":"04-launch-project-config","content":"","title":"Launch project config"},{"slug":"05-develop-new-plugins","content":"","title":"Develop new plugins"},{"slug":"06-command-line","content":"","title":"Command line"}],"doc":{"slug":"06-command-line","content":"\u003cp\u003eThe StudioRack CLI allows you to create, install, and publish plugins.\u003c/p\u003e\n\u003cp\u003eConfiguration commands:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e\u003ca href=\"#config-get\"\u003eConfig get\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#config-set\"\u003eConfig set\u003c/a\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003ePlugin commands:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e\u003ca href=\"#plugin-create\"\u003ePlugin create\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#plugin-get\"\u003ePlugin get\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#plugin-getlocal\"\u003ePlugin getLocal\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#plugin-install\"\u003ePlugin install\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#plugin-list\"\u003ePlugin list\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#plugin-listlocal\"\u003ePlugin listLocal\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#plugin-search\"\u003ePlugin search\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#plugin-uninstall\"\u003ePlugin uninstall\u003c/a\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003eProject commands:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e\u003ca href=\"#project-create\"\u003eProject create\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#project-getlocal\"\u003eProject getLocal\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#project-install\"\u003eProject install\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#project-listlocal\"\u003eProject listLocal\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#project-open\"\u003eProject open\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#project-uninstall\"\u003eProject uninstall\u003c/a\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003eOther commands:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e\u003ca href=\"#validate\"\u003eValidate\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#help\"\u003eHelp\u003c/a\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch2\u003eConfig get\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack config get \u0026#x3C;key\u003e\u003c/code\u003e Get a config setting by key. List of keys available:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003eextAudio: string;\nextFile: string;\nextImage: string;\nextZip: string;\nignoredFolders: string[];\npluginFile: string;\npluginFolder: string;\npluginRegistry: string;\npluginRelease: string;\npluginTemplate: string;\npluginTypes: PluginTypes;\nprojectFile: string;\nprojectFolder: string;\nprojectRegistry: string;\nprojectTypes: ProjectTypes;\nvalidatorUrl: string;\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003eConfig set\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack config set set \u0026#x3C;key\u003e \u0026#x3C;val\u003e\u003c/code\u003e Get a config setting by key. List of keys and values available:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003eextAudio: string;\nextFile: string;\nextImage: string;\nextZip: string;\nignoredFolders: string[];\npluginFile: string;\npluginFolder: string;\npluginRegistry: string;\npluginRelease: string;\npluginTemplate: string;\npluginTypes: PluginTypes;\nprojectFile: string;\nprojectFolder: string;\nprojectRegistry: string;\nprojectTypes: ProjectTypes;\nvalidatorUrl: string;\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003ePlugin create\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack plugin create \u0026#x3C;path\u003e --type \u0026#x3C;type\u003e\u003c/code\u003e creates a new plugin using the starter template with one of the types:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003eclap\ndpf\ndplug\niplug\njuce\nsf2\nsfz\nsteinberg\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003eFollow the instructions in generated README.md to install and build your plugin.\u003c/p\u003e\n\u003ch2\u003ePlugin get\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack plugin get \u0026#x3C;input\u003e\u003c/code\u003e Get registry plugin metadata by id:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003e$ studiorack plugin get studiorack/studiorack-template-steinberg/adelay\n┌────────────────────────────────────┬────────────────────┬─────────────┬────────────┬─────────┬───────────┐\n│ Id                                 │ Name               │ Description │ Date       │ Version │ Tags      │\n├────────────────────────────────────┼────────────────────┼─────────────┼────────────┼─────────┼───────────┤\n│ studiorack/template-steinberg/adelay │ ADelayTest Factory │ Test Class  │ 2020-12-25 │ 1.1.0   │ Fx, Delay │\n└────────────────────────────────────┴────────────────────┴─────────────┴────────────┴─────────┴───────────┘\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003ePlugin getLocal\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack plugin getLocal \u0026#x3C;input\u003e\u003c/code\u003e Get local plugin details by id:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003e$ studiorack plugin getLocal studiorack/studiorack-template-steinberg/adelay\n┌────────────────────────────────────┬────────────────────┬─────────────┬────────────┬─────────┬───────────┐\n│ Id                                 │ Name               │ Description │ Date       │ Version │ Tags      │\n├────────────────────────────────────┼────────────────────┼─────────────┼────────────┼─────────┼───────────┤\n│ studiorack/template-steinberg/adelay │ ADelayTest Factory │ Test Class  │ 2020-12-25 │ 1.1.0   │ Fx, Delay │\n└────────────────────────────────────┴────────────────────┴─────────────┴────────────┴─────────┴───────────┘\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003ePlugin install\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack plugin install \u0026#x3C;input\u003e\u003c/code\u003e Install a plugin manually by id:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003estudiorack plugin install studiorack/mda\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003ePlugin list\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack plugin list\u003c/code\u003e List registry plugins:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003e$ studiorack plugin list\n┌────────────────────────────────┬────────────────────┬────────────────┬────────────┬─────────┬───────────┐\n│ Id                             │ Name               │ Description    │ Date       │ Version │ Tags      │\n├────────────────────────────────┼────────────────────┼────────────────┼────────────┼─────────┼───────────┤\n│ ryukau/vstplugins/seven-delay  │ SevenDelay         │ A stereo delay │ 2020-12-11 │ 0.1.14  │ Fx, Delay │\n├────────────────────────────────┼────────────────────┼────────────────┼────────────┼─────────┼───────────┤\n│ steinberg/adelay               │ ADelayTest Factory │ Test Class     │ 2020-12-25 │ 1.1.0   │ Fx, Delay │\n├────────────────────────────────┼────────────────────┼────────────────┼────────────┼─────────┼───────────┤\n│ steinberg/channelcontext       │ ContextController  │ Component      │ 2020-12-25 │ 1.0.0   │ Spatial,  │\n└────────────────────────────────┴────────────────────┴────────────────┴────────────┴─────────┴───────────┘\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003ePlugin listLocal\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack plugin listLocal\u003c/code\u003e Get local plugin details by id:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003e$ studiorack plugin listLocal\n┌────────────────────────────────────┬────────────────────┬─────────────┬────────────┬─────────┬───────────┐\n│ Id                                 │ Name               │ Description │ Date       │ Version │ Tags      │\n├────────────────────────────────────┼────────────────────┼─────────────┼────────────┼─────────┼───────────┤\n│ studiorack/plugin-steinberg/adelay │ ADelayTest Factory │ Test Class  │ 2020-12-25 │ 1.1.0   │ Fx, Delay │\n└────────────────────────────────────┴────────────────────┴─────────────┴────────────┴─────────┴───────────┘\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003ePlugin search\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack search \u0026#x3C;query\u003e\u003c/code\u003e Search plugin registry by query. For example:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003estudiorack plugin search \"delay\"\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003ePlugin uninstall\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack plugin \u0026#x3C;input\u003e\u003c/code\u003e Uninstall a plugin manually by id:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003estudiorack plugin uninstall studiorack/studiorack-template-steinberg/adelay\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003eProject create\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack project create \u0026#x3C;path\u003e\u003c/code\u003e creates a new project using the starter template.\u003c/p\u003e\n\u003ch2\u003eProject getLocal\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack project getLocal \u0026#x3C;input\u003e\u003c/code\u003e Get local project details by id:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003e$ studiorack project getLocal demos/94th-project/94th\n┌─────────────────────────┬──────┬──────────────────────────┬────────────┬─────────┬─────────┐\n│ Id                      │ Name │ Description              │ Date       │ Version │ Tags    │\n├─────────────────────────┼──────┼──────────────────────────┼────────────┼─────────┼─────────┤\n│ demos/94th-project/94th │ 94th │ Created using StudioRack │ 2021-01-29 │ 1.0.0   │ Ableton │\n└─────────────────────────┴──────┴──────────────────────────┴────────────┴─────────┴─────────┘\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003eProject install\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack project install \u0026#x3C;id\u003e [input]\u003c/code\u003e Install a project by id:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003estudiorack project install demos/94th-project/94th\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003eProject listLocal\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack project listLocal\u003c/code\u003e Get local plugin details by id:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003e$ studiorack project listLocal\n┌─────────────────────────────────┬──────────────────┬──────────────────────────┬────────────┬─────────┬──────────┐\n│ Id                              │ Name             │ Description              │ Date       │ Version │ Tags     │\n├─────────────────────────────────┼──────────────────┼──────────────────────────┼────────────┼─────────┼──────────┤\n│ /cubase-example                 │ Cubase Example   │ Created using StudioRack │ 2021-01-27 │ 1.0.0   │ Cubase   │\n├─────────────────────────────────┼──────────────────┼──────────────────────────┼────────────┼─────────┼──────────┤\n│ demos/94th-project/94th         │ 94th             │ Created using StudioRack │ 2021-01-29 │ 1.0.0   │ Ableton  │\n├─────────────────────────────────┼──────────────────┼──────────────────────────┼────────────┼─────────┼──────────┤\n│ demos/alfredo-project/alfredo   │ Alfredo          │ Created using StudioRack │ 2020-10-24 │ 1.0.0   │ Ableton  │\n└─────────────────────────────────┴──────────────────┴──────────────────────────┴────────────┴─────────┴──────────┘\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003eProject open\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack project open \u0026#x3C;id\u003e\u003c/code\u003e open the current music project. For example:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003estudiorack project open demos/94th-project/94th\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003eProject uninstall\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack project uninstall \u0026#x3C;id\u003e [input]\u003c/code\u003e Uninstall a project's plugins by id:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003estudiorack plugin uninstall studiorack/studiorack-template-steinberg/adelay\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003eValidate\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack validate [path]\u003c/code\u003e Validate plugin(s) using the Steinberg VST3 SDK validator. For example:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003estudiorack validate \"./myplugin/build/VST3/Release/myplugin.vst3\"\nstudiorack validate \"./myplugin/build/VST3/Release/**/*.{vst,vst3}\"\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003eHelp\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack --help\u003c/code\u003e lists the available CLI commands:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003eUsage:\n  studiorack [options] [command]\n\nOptions:\n  -V, --version              output the version number\n  -h, --help                 display help for command\n\nCommands:\n  config                     View/update configuration\n  plugin                     View/add/remove individual plugins\n  project                    View/update projects\n  validate [options] [path]  Validate a plugin using the Steinberg VST3 SDK validator\n  help [command]             display help for command\n\u003c/code\u003e\u003c/pre\u003e\n","title":"Command line"}},"__N_SSG":true},"page":"/docs/[slug]","query":{"slug":"06-command-line"},"buildId":"latest","assetPrefix":"/studiorack-site","isFallback":false,"gsp":true,"scriptLoader":[]}</script></body></html>
+<p>Use <code>studiorack &#x3C;type> --help</code> to list the commands available for a type, for example <code>studiorack plugins --help</code>.</p>
+</div></div></div></main></div></div><script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{"allDocs":[{"slug":"02-create-a-project-config","content":"","title":"Install packages"},{"slug":"03-add-remove-plugins","content":"","title":"Search \u0026 remove packages"},{"slug":"04-launch-project-config","content":"","title":"Open projects"},{"slug":"05-develop-new-plugins","content":"","title":"Develop new plugins"},{"slug":"06-command-line","content":"","title":"Command line"}],"doc":{"slug":"06-command-line","content":"\u003cp\u003eThe StudioRack CLI allows you to search, install, and manage apps, plugins, presets and projects.\u003c/p\u003e\n\u003cp\u003eCommands are grouped by registry type, so every command below can be used with \u003ccode\u003eapps\u003c/code\u003e, \u003ccode\u003eplugins\u003c/code\u003e, \u003ccode\u003epresets\u003c/code\u003e or \u003ccode\u003eprojects\u003c/code\u003e:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003estudiorack \u0026#x3C;type\u003e \u0026#x3C;command\u003e\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003eEvery command accepts \u003ccode\u003e-l, --log\u003c/code\u003e to enable logging, and most accept \u003ccode\u003e-j, --json\u003c/code\u003e to output results as json.\u003c/p\u003e\n\u003cp\u003eConfiguration commands:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e\u003ca href=\"#config-get\"\u003eConfig get\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#config-set\"\u003eConfig set\u003c/a\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003ePackage commands:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e\u003ca href=\"#create\"\u003eCreate\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#filter\"\u003eFilter\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#get\"\u003eGet\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#install\"\u003eInstall\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#list\"\u003eList\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#open\"\u003eOpen\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#reset\"\u003eReset\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#scan\"\u003eScan\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#search\"\u003eSearch\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#sync\"\u003eSync\u003c/a\u003e\u003c/li\u003e\n\u003cli\u003e\u003ca href=\"#uninstall\"\u003eUninstall\u003c/a\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp\u003eOther commands:\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003e\u003ca href=\"#help\"\u003eHelp\u003c/a\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003ch2\u003eConfig get\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack config get \u0026#x3C;key\u003e\u003c/code\u003e Get a config setting by key. List of keys available:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003eappDir: string;\nappsDir: string;\narchitecture: Architecture;\nsystem: SystemType;\npluginsDir: string;\npresetsDir: string;\nprojectsDir: string;\ntemplatesDir: string;\nregistries: ConfigRegistry[];\nversion: string;\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003eFor example:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003estudiorack config get pluginsDir\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003eConfig set\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack config set \u0026#x3C;key\u003e \u0026#x3C;val\u003e\u003c/code\u003e Set a config setting by key and value. Uses the same keys as above:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003estudiorack config set pluginsDir /path/to/plugins\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003e\u003ccode\u003earchitecture\u003c/code\u003e and \u003ccode\u003esystem\u003c/code\u003e override the values detected for your machine, which is useful if your music software runs under emulation.\u003c/p\u003e\n\u003ch2\u003eCreate\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack \u0026#x3C;type\u003e create\u003c/code\u003e creates a new package locally by asking a series of questions:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003estudiorack plugins create\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003eFilter\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack \u0026#x3C;type\u003e filter \u0026#x3C;field\u003e \u0026#x3C;value\u003e\u003c/code\u003e lists packages where a field matches a value:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003estudiorack plugins filter tags Reverb\nstudiorack plugins filter license gpl-3.0\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003eGet\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack \u0026#x3C;type\u003e get \u0026#x3C;input\u003e\u003c/code\u003e gets package metadata from the registry by id, or by \u003ccode\u003eid@version\u003c/code\u003e:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003e$ studiorack plugins get zl-audio/zlcompressor\n┌───────────────────────┬───────────────┬─────────┬───────────┬────────────┬──────────┬──────────────────────┐\n│ Id                    │ Name          │ Version │ Installed │ Date       │ License  │ Tags                 │\n├───────────────────────┼───────────────┼─────────┼───────────┼────────────┼──────────┼──────────────────────┤\n│ zl-audio/zlcompressor │ ZL Compressor │ 0.6.1   │ -         │ 2026-09-28 │ agpl-3.0 │ Compressor, Expander │\n└───────────────────────┴───────────────┴─────────┴───────────┴────────────┴──────────┴──────────────────────┘\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003eInstall\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack \u0026#x3C;type\u003e install \u0026#x3C;input\u003e\u003c/code\u003e installs a package by id, or by \u003ccode\u003eid@version\u003c/code\u003e:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003estudiorack plugins install surge-synthesizer/surge\nstudiorack plugins install surge-synthesizer/surge@1.3.4\nstudiorack apps install free-audio/clapinfo\nstudiorack presets install jh/floating-rhodes\nstudiorack projects install kmt/banwer\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003eList\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack \u0026#x3C;type\u003e list\u003c/code\u003e lists registry packages which are compatible with your machine:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003estudiorack plugins list\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003eOptions:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003e-i, --installed      Only list installed packages\n-c, --incompatible   List incompatible packages\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003eOpen\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack \u0026#x3C;type\u003e open \u0026#x3C;input\u003e [options...]\u003c/code\u003e opens a package. Extra options are passed to the package. For example:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003estudiorack projects open kmt/banwer\nstudiorack apps open steinberg/validator -- --help\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003eReset\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack \u0026#x3C;type\u003e reset\u003c/code\u003e resets the synced package cache:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003estudiorack plugins reset\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003eScan\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack \u0026#x3C;type\u003e scan\u003c/code\u003e scans the packages installed on your machine into the cache:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003estudiorack plugins scan\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003eSearch\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack \u0026#x3C;type\u003e search \u0026#x3C;query\u003e\u003c/code\u003e searches the registry by query. For example:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003estudiorack plugins search delay\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003eSync\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack \u0026#x3C;type\u003e sync\u003c/code\u003e syncs the latest registry packages into the cache:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003estudiorack plugins sync\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003eUninstall\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack \u0026#x3C;type\u003e uninstall \u0026#x3C;input\u003e\u003c/code\u003e uninstalls a package by id, or by \u003ccode\u003eid@version\u003c/code\u003e:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003estudiorack plugins uninstall surge-synthesizer/surge\n\u003c/code\u003e\u003c/pre\u003e\n\u003ch2\u003eHelp\u003c/h2\u003e\n\u003cp\u003e\u003ccode\u003estudiorack --help\u003c/code\u003e lists the available CLI commands:\u003c/p\u003e\n\u003cpre\u003e\u003ccode\u003eUsage: studiorack [options] [command]\n\nOptions:\n  -V, --version   output the version number\n  -h, --help      display help for command\n\nCommands:\n  config          View/update configuration\n  apps\n  plugins\n  presets\n  projects\n  help [command]  display help for command\n\u003c/code\u003e\u003c/pre\u003e\n\u003cp\u003eUse \u003ccode\u003estudiorack \u0026#x3C;type\u003e --help\u003c/code\u003e to list the commands available for a type, for example \u003ccode\u003estudiorack plugins --help\u003c/code\u003e.\u003c/p\u003e\n","title":"Command line"}},"__N_SSG":true},"page":"/docs/[slug]","query":{"slug":"06-command-line"},"buildId":"latest","assetPrefix":"/studiorack-site","isFallback":false,"gsp":true,"scriptLoader":[]}</script></body></html>
