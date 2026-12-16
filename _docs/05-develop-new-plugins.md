@@ -15,20 +15,11 @@ We have plugin templates which automate plugin builds
 - [studiorack-template-sfz](https://github.com/studiorack/studiorack-template-sfz)
 - [studiorack-template-steinberg](https://github.com/studiorack/studiorack-template-steinberg)
 
-You can fork the repos on GitHub or use our command line tool. Create a new plugin using a starter template (clap, dpf, dplug, iplug, juce, sf2, sfz, steinberg):
+Fork the template repos on GitHub, follow the instructions in the `README.md` to install and build your plugin.
 
-    studiorack plugin create myplugin --type steinberg
+To create the registry metadata for a plugin, run the interactive command and answer the prompts:
 
-This creates a new plugin using the starter template with the following structure:
-
-    /myplugin
-        /index.js
-        /LICENSE
-        /README.md
-        /src
-        /vst3sdk
-
-Follow the instructions at `./myplugin/README.md` to install and build your plugin
+    studiorack plugins create
 
 ## Adding your plugin to StudioRack
 
